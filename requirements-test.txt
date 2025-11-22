@@ -1,0 +1,19 @@
+# Testing dependencies for Paint Calculator
+
+# Core testing framework
+pytest==7.4.3
+pytest-timeout==2.2.0
+pytest-cov==4.1.0
+
+# Playwright for E2E testing
+playwright==1.40.0
+
+# Additional utilities
+python-dotenv==1.0.0
+
+# Optional: for better test reporting
+pytest-html==4.1.1
+pytest-metadata==2.0.4
+
+# Optional: for parallel test execution
+pytest-xdist==3.5.0
