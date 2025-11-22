@@ -101,9 +101,9 @@ pytest --cov=paint_calculator --cov-report=html
 
 67 tests covering:
 
-- **calculate_feet()** - Tests room dimension calculations with normal, small, zero, and extreme values
-- **calculate_gallons_required()** - Tests paint gallon calculations with various footage amounts
-- **sanitize_input()** - Tests input validation (positive, negative, invalid types)
+- __calculate_feet()__ - Tests room dimension calculations with normal, small, zero, and extreme values
+- __calculate_gallons_required()__ - Tests paint gallon calculations with various footage amounts
+- __sanitize_input()__ - Tests input validation (positive, negative, invalid types)
 - **API Endpoint** - Tests /api/v1/calculate with single/multiple rooms, error handling, and edge cases
 - **Error Handling** - Tests that invalid inputs raise appropriate exceptions
 - **Consistency** - Tests that repeated calls produce identical results
@@ -130,7 +130,7 @@ Helper classes for testing:
 
 ## Project Structure
 
-```
+```ini
 paint_calculator/
 ├── __init__.py              # Flask app initialization
 ├── api.py                   # API endpoints and core calculation functions
@@ -188,13 +188,14 @@ playwright install --with-deps
 ## What Was Implemented
 
 ### Bug Fix
+
 Fixed import error in paint_calculator/__init__.py. Changed from `app.config.from_object('config')` to `app.config.from_object('paint_calculator.config')`
 
 ### Unit Tests (67 Tests)
 
-- **Basic calculations**: Tests for calculate_feet() function
+- __Basic calculations__: Tests for calculate_feet() function
 - **Gallon requirements**: Tests for paint gallon calculations
-- **Input validation**: Tests for sanitize_input() function
+- __Input validation__: Tests for sanitize_input() function
 - **Extreme values**: Tests with very large numbers
 - **Error handling**: Tests for missing/bad input
 - **API endpoints**: Tests for /api/v1/calculate endpoint
@@ -213,7 +214,7 @@ Fixed import error in paint_calculator/__init__.py. Changed from `app.config.fro
 
 ## Test Execution Results
 
-```
+```sh
 paint_calculator/tests/test_api_units.py .... 67 passed in 0.11s
 paint_calculator/tests/e2e_test_paint.py .... 46 passed in ~5m
 ```
@@ -231,24 +232,28 @@ All 113 tests pass successfully.
 ## Running Tests Step by Step
 
 1. **Activate virtual environment**:
-   ```bash
-   source venv/bin/activate
-   ```
+
+```bash
+source venv/bin/activate
+```
 
 2. **Run unit tests** (fast, no app needed):
-   ```bash
-   pytest paint_calculator/tests/test_api_units.py -v
-   ```
+
+```bash
+pytest paint_calculator/tests/test_api_units.py -v
+```
 
 3. **Start the app** (in another terminal):
-   ```bash
-   python paint_calculator/run.py
-   ```
+
+```bash
+python paint_calculator/run.py
+```
 
 4. **Run E2E tests** (in the first terminal):
-   ```bash
-   pytest paint_calculator/tests/e2e_test_paint.py -v
-   ```
+
+```bash
+pytest paint_calculator/tests/e2e_test_paint.py -v
+```
 
 ## Key Test Features
 
@@ -261,20 +266,33 @@ All 113 tests pass successfully.
 ## Troubleshooting
 
 ### Test fails with "Connection refused"
+
 Ensure Flask app is running: `python paint_calculator/run.py`
 
 ### Test timeout
+
 Increase timeout or check if app is responsive
 
 ### Module import errors
+
 Run `pip install -e .` from project root
 
 ### Playwright browser issues
+
 Run `playwright install --with-deps`
 
 ## Summary
 
+## Screenshots
+
+### Application Home Page
+![Home Page](./screenshots/report1.png)
+
+### Test Report
+![Test Report](./screenshots/report2.png)
+
 This project includes:
+
 - ✅ Complete test coverage (113 total tests)
 - ✅ Working application with no import errors
 - ✅ Fast unit tests (67 tests, <1s execution time)
@@ -282,4 +300,4 @@ This project includes:
 - ✅ Error handling and edge case validation
 - ✅ Clear, well-documented README
 
-**To get started**: Run `pytest paint_calculator/tests/test_api_units.py -v`
+__To get started__: Run `pytest paint_calculator/tests/test_api_units.py -v`
